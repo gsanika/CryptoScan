@@ -1,0 +1,128 @@
+# Crypto signature database.
+# match: substring/suffix that must appear in the extracted call_expr
+#   (matched against the END of the call_expr string, so
+#    "hashlib.md5(x).hexdigest" still matches "hashlib.md5")
+# arg_derived: true means the actual primitive comes from a string
+#   argument (e.g. crypto.createCipheriv('aes-256-cbc', ...)) rather
+#   than the function name itself.
+
+- match: "hashlib.md5"
+  language: python
+  primitive: MD5
+  type: hash
+  purpose: hash
+  classically_broken: true
+
+- match: "hashlib.sha1"
+  language: python
+  primitive: SHA1
+  type: hash
+  purpose: hash
+  classically_broken: true
+
+- match: "hashlib.sha256"
+  language: python
+  primitive: SHA256
+  type: hash
+  purpose: hash
+  classically_broken: false
+
+- match: "hashlib.sha3"
+  language: python
+  primitive: SHA3
+  type: hash
+  purpose: hash
+  classically_broken: false
+
+- match: "rsa.newkeys"
+  language: python
+  primitive: RSA
+  type: asymmetric
+  purpose: key-generation
+  classically_broken: false
+
+- match: "rsa.sign"
+  language: python
+  primitive: RSA
+  type: asymmetric
+  purpose: signature
+  classically_broken: false
+
+- match: "rsa.encrypt"
+  language: python
+  primitive: RSA
+  type: asymmetric
+  purpose: encryption
+  classically_broken: false
+
+- match: "RSA.generate"
+  language: python
+  primitive: RSA
+  type: asymmetric
+  purpose: key-generation
+  classically_broken: false
+
+- match: "RSA2.generate"
+  language: python
+  primitive: RSA
+  type: asymmetric
+  purpose: key-generation
+  classically_broken: false
+
+- match: "AES.new"
+  language: python
+  primitive: AES
+  type: symmetric-cipher
+  purpose: encryption
+  classically_broken: false
+
+- match: "DES.new"
+  language: python
+  primitive: DES
+  type: symmetric-cipher
+  purpose: encryption
+  classically_broken: true
+
+# --- JavaScript / Node crypto ---
+
+- match: "crypto.createCipheriv"
+  language: javascript
+  primitive: "arg-derived"     # algorithm name comes from string_args[0]
+  type: symmetric-cipher
+  purpose: encryption
+  arg_derived: true
+
+- match: "crypto.createDecipheriv"
+  language: javascript
+  primitive: "arg-derived"
+  type: symmetric-cipher
+  purpose: decryption
+  arg_derived: true
+
+- match: "crypto.createSign"
+  language: javascript
+  primitive: "arg-derived"
+  type: signature
+  purpose: signature
+  arg_derived: true
+
+- match: "crypto.createHash"
+  language: javascript
+  primitive: "arg-derived"
+  type: hash
+  purpose: hash
+  arg_derived: true
+
+- match: "crypto.pbkdf2"
+  language: javascript
+  primitive: PBKDF2
+  type: key-derivation
+  purpose: key-derivation
+  classically_broken: false
+
+- match: "crypto.generateKeyPair"
+  language: javascript
+  primitive: "arg-derived"
+  type: asymmetric
+  purpose: key-generation
+  arg_derived: true

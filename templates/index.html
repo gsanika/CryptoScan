@@ -1,0 +1,3230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CryptoScan — Cryptographic Security Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #070b14;
+            --bg2: #0b1220;
+            --card: #111827;
+            --card2: #0f172a;
+            --border: #243047;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --muted2: #64748b;
+            --primary: #6366f1;
+            --primary2: #818cf8;
+            --green: #22c55e;
+            --red: #ef4444;
+            --orange: #f97316;
+            --yellow: #f59e0b;
+            --blue: #60a5fa;
+        }
+
+        body {
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(99,102,241,0.13),
+                    transparent 35%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 0 70px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: var(--primary2);
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .header-badge {
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            background: rgba(15,23,42,.8);
+            border-radius: 30px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* =========================
+           PANELS
+        ========================= */
+
+        .panel {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(17,24,39,.98),
+                    rgba(15,23,42,.96)
+                );
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow:
+                0 15px 40px rgba(0,0,0,.16);
+        }
+
+        .panel-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel-title h2 {
+            font-size: 20px;
+        }
+
+        .panel-title p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           UPLOAD
+        ========================= */
+
+        .upload-area {
+            border: 2px dashed #334155;
+            border-radius: 15px;
+            padding: 45px 25px;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(99,102,241,.04);
+        }
+
+        .upload-icon {
+            width: 65px;
+            height: 65px;
+            margin: auto;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(99,102,241,.12);
+            color: var(--primary2);
+            font-size: 30px;
+        }
+
+        .upload-area h3 {
+            margin-top: 18px;
+            font-size: 20px;
+        }
+
+        .upload-area p {
+            color: var(--muted);
+            margin: 10px 0 22px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .file-label,
+        button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+
+            min-height: 44px;
+            padding: 11px 20px;
+
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .file-label {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: white;
+        }
+
+        .file-label:hover {
+            background: #334155;
+        }
+
+        button {
+            border: none;
+            background: var(--primary);
+            color: white;
+        }
+
+        button:hover {
+            background: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secondary-btn {
+            background: #1e293b;
+            border: 1px solid #475569;
+        }
+
+        .secondary-btn:hover {
+            background: #334155;
+        }
+
+        #fileName {
+            margin-top: 18px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        #status {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .status-success {
+            color: var(--green) !important;
+        }
+
+        .status-error {
+            color: var(--red) !important;
+        }
+
+        /* =========================
+           PROGRESS
+        ========================= */
+
+        .progress-container {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .progress {
+            height: 7px;
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--primary2)
+            );
+            transition: width .4s ease;
+        }
+
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 24px;
+        }
+
+        .scan-id {
+            color: var(--muted2);
+            font-family: monospace;
+            font-size: 11px;
+            word-break: break-all;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            right: -25px;
+            bottom: -35px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(99,102,241,.07);
+        }
+
+        .stat-card h3 {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+            letter-spacing: .6px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .info {
+            color: var(--blue);
+        }
+
+        .danger {
+            color: var(--red);
+        }
+
+        .warning {
+            color: var(--yellow);
+        }
+
+        .success {
+            color: var(--green);
+        }
+
+        /* =========================
+           CBOM
+        ========================= */
+
+        .cbom-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .cbom-card {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .cbom-card h3 {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .cbom-value {
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        /* =========================
+           RISK
+        ========================= */
+
+        .risk-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .risk-main {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .risk-circle {
+            width: 180px;
+            height: 180px;
+            margin: auto;
+            border-radius: 50%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #111827 57%,
+                    transparent 58%
+                );
+
+            border: 10px solid #263244;
+        }
+
+        .risk-score-number {
+            font-size: 38px;
+            font-weight: 900;
+        }
+
+        .risk-score-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .risk-level {
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 15px;
+        }
+
+        .risk-critical {
+            color: var(--red);
+        }
+
+        .risk-high {
+            color: var(--orange);
+        }
+
+        .risk-medium {
+            color: var(--yellow);
+        }
+
+        .risk-low {
+            color: var(--green);
+        }
+
+        .risk-info {
+            color: var(--blue);
+        }
+
+        .risk-description {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .severity-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .severity-card {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 17px;
+        }
+
+        .severity-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .severity-card strong {
+            font-size: 25px;
+        }
+
+        .severity-card.critical {
+            border-color: rgba(239,68,68,.45);
+        }
+
+        .severity-card.high {
+            border-color: rgba(249,115,22,.45);
+        }
+
+        .severity-card.medium {
+            border-color: rgba(245,158,11,.45);
+        }
+
+        .severity-card.low {
+            border-color: rgba(34,197,94,.45);
+        }
+
+        .severity-card.info {
+            border-color: rgba(96,165,250,.45);
+        }
+
+        /* =========================
+           FINDINGS TOOLBAR
+        ========================= */
+
+        .findings-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            width: 280px;
+            padding: 11px 14px;
+            background: #020617;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 12px;
+            min-height: auto;
+            background: #1e293b;
+            border: 1px solid #334155;
+            font-size: 12px;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* =========================
+           FINDINGS
+        ========================= */
+
+        .findings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .finding {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--green);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .finding.broken {
+            border-left-color: var(--red);
+        }
+
+        .finding-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .finding-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .finding-title {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .badge-broken {
+            background: rgba(239,68,68,.12);
+            color: #fca5a5;
+            border: 1px solid rgba(239,68,68,.35);
+        }
+
+        .badge-safe {
+            background: rgba(34,197,94,.10);
+            color: #86efac;
+            border: 1px solid rgba(34,197,94,.3);
+        }
+
+        .finding-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 17px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .finding-info div {
+            padding: 8px;
+            background: rgba(2,6,23,.45);
+            border-radius: 6px;
+        }
+
+        code {
+            color: #93c5fd;
+            background: #020617;
+            padding: 4px 7px;
+            border-radius: 5px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .finding-warning {
+            margin-top: 15px;
+            padding: 13px;
+            background: rgba(127,29,29,.25);
+            border: 1px solid rgba(239,68,68,.25);
+            color: #fecaca;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .recommendation {
+            margin-top: 12px;
+            padding: 13px;
+            background: rgba(245,158,11,.07);
+            border: 1px solid rgba(245,158,11,.2);
+            color: #fde68a;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .safe-message {
+            margin-top: 14px;
+            padding: 11px;
+            background: rgba(34,197,94,.06);
+            border: 1px solid rgba(34,197,94,.18);
+            color: #86efac;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        /* =========================
+           BLOCKCHAIN
+        ========================= */
+
+        .blockchain-card {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(99,102,241,.08),
+                    rgba(15,23,42,.8)
+                );
+
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 24px;
+        }
+
+        .blockchain-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .blockchain-status {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .verification-badge {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(34,197,94,.10);
+            color: #86efac;
+            border: 1px solid rgba(34,197,94,.25);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .blockchain-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .blockchain-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .blockchain-item {
+            background: #020617;
+            padding: 16px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+        }
+
+        .blockchain-item small {
+            display: block;
+            color: var(--muted2);
+            margin-bottom: 7px;
+            font-size: 11px;
+        }
+
+        .blockchain-item span {
+            font-size: 13px;
+        }
+
+        .hash {
+            word-break: break-all;
+            font-family: monospace;
+            color: #93c5fd;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .hash-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .copy-btn {
+            min-height: 30px;
+            padding: 5px 9px;
+            font-size: 10px;
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .verification-result {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            border: 1px dashed #334155;
+            border-radius: 10px;
+            color: var(--muted);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            color: var(--muted2);
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .risk-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .severity-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: 94%;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .brand {
+                font-size: 30px;
+            }
+
+            .stats,
+            .cbom-grid,
+            .finding-info,
+            .blockchain-info {
+                grid-template-columns: 1fr;
+            }
+
+            .severity-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .findings-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .severity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .upload-area {
+                padding: 30px 15px;
+            }
+
+            .finding-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <div>
+            <div class="brand">
+                Crypto<span>Scan</span>
+            </div>
+
+            <p class="subtitle">
+                Cryptographic inventory, CBOM analysis and blockchain verification
+            </p>
+        </div>
+
+        <div class="header-badge">
+            🔐 Security Analysis Platform
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         UPLOAD
+    ========================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+            <div>
+                <h2>Scan Repository</h2>
+                <p>Analyze cryptographic usage across your source code.</p>
+            </div>
+        </div>
+
+        <div class="upload-area">
+
+            <div class="upload-icon">
+                🔍
+            </div>
+
+            <h3>Upload your repository</h3>
+
+            <p>
+                Upload a ZIP repository to detect cryptographic
+                algorithms, weaknesses and security risks.
+            </p>
+
+            <div class="upload-actions">
+
+                <label
+                    class="file-label"
+                    for="repoFile"
+                >
+                    📁 Choose Repository ZIP
+                </label>
+
+                <input
+                    id="repoFile"
+                    type="file"
+                    accept=".zip"
+                >
+
+                <button
+                    id="uploadButton"
+                    onclick="uploadRepository()"
+                >
+                    🚀 Upload & Scan
+                </button>
+
+            </div>
+
+            <div id="fileName">
+                No file selected
+            </div>
+
+            <div id="status">
+                Ready to scan.
+            </div>
+
+            <div
+                id="progressContainer"
+                class="progress-container"
+            >
+
+                <div class="progress-header">
+
+                    <span id="progressText">
+                        Preparing scan...
+                    </span>
+
+                    <span id="progressPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress">
+                    <div
+                        id="progressBar"
+                        class="progress-bar"
+                    ></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         DASHBOARD
+    ========================== -->
+
+    <section
+        id="dashboard"
+        class="hidden"
+    >
+
+        <div class="dashboard-header">
+
+            <div>
+                <h2>Security Dashboard</h2>
+
+                <div
+                    id="dashboardScanId"
+                    class="scan-id"
+                ></div>
+            </div>
+
+            <div
+                id="dashboardStatus"
+                class="verification-badge"
+            >
+                Scan Complete
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             OVERVIEW
+        ========================== -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+                <div>
+                    <h2>Scan Overview</h2>
+                    <p>High-level cryptographic inventory.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <h3>FILES SCANNED</h3>
+
+                    <div
+                        id="filesScanned"
+                        class="stat-value info"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>TOTAL FINDINGS</h3>
+
+                    <div
+                        id="totalFindings"
+                        class="stat-value warning"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>BROKEN CRYPTO</h3>
+
+                    <div
+                        id="brokenCrypto"
+                        class="stat-value danger"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>SAFE / OTHER</h3>
+
+                    <div
+                        id="otherFindings"
+                        class="stat-value success"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CBOM
+        ========================== -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+
+                <div>
+                    <h2>CBOM Summary</h2>
+
+                    <p>
+                        Cryptographic Bill of Materials
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="cbom-grid">
+
+                <div class="cbom-card">
+
+                    <h3>
+                        Cryptographic Components
+                    </h3>
+
+                    <div
+                        id="cbomComponents"
+                        class="cbom-value info"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+                <div class="cbom-card">
+
+                    <h3>
+                        Requires Review
+                    </h3>
+
+                    <div
+                        id="cbomReview"
+                        class="cbom-value warning"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RISK
+        ========================== -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+
+                <div>
+                    <h2>Security Risk</h2>
+
+                    <p>
+                        Overall cryptographic security assessment.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="risk-layout">
+
+                <div class="risk-main">
+
+                    <div class="risk-circle">
+
+                        <div
+                            id="riskScoreNumber"
+                            class="risk-score-number"
+                        >
+                            0
+                        </div>
+
+                        <div class="risk-score-label">
+                            RISK SCORE
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="overallSeverity"
+                        class="risk-level risk-info"
+                    >
+                        INFO
+                    </div>
+
+                    <div
+                        id="riskDescription"
+                        class="risk-description"
+                    >
+                        No significant risk information available.
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        id="severityCounts"
+                        class="severity-grid"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FINDINGS
+        ========================== -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+
+                <div>
+                    <h2>Cryptographic Findings</h2>
+
+                    <p>
+                        Detected algorithms and security observations.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="findings-toolbar">
+
+                <input
+                    id="findingSearch"
+                    class="search-box"
+                    type="text"
+                    placeholder="🔎 Search findings..."
+                    oninput="applyFindingFilters()"
+                >
+
+                <div class="filter-buttons">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                        onclick="setFindingFilter('all', this)"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="broken"
+                        onclick="setFindingFilter('broken', this)"
+                    >
+                        Broken
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="safe"
+                        onclick="setFindingFilter('safe', this)"
+                    >
+                        Safe
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="findings"
+                class="findings-list"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             BLOCKCHAIN
+        ========================== -->
+
+        <section class="panel">
+
+            <div class="panel-title">
+
+                <div>
+                    <h2>Blockchain Proof</h2>
+
+                    <p>
+                        Immutable verification of the scan result.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="blockchain-card">
+
+                <div class="blockchain-header">
+
+                    <div
+                        id="blockchainStatus"
+                        class="blockchain-status"
+                    >
+                        Not anchored
+                    </div>
+
+                    <div
+                        id="blockchainBadge"
+                        class="verification-badge hidden"
+                    >
+                        ✓ Verified
+                    </div>
+
+                </div>
+
+
+                <div class="blockchain-actions">
+
+                    <button
+                        id="anchorButton"
+                        onclick="anchorScan()"
+                    >
+                        ⛓ Anchor Scan on Blockchain
+                    </button>
+
+                    <button
+                        id="verifyButton"
+                        class="secondary-btn hidden"
+                        onclick="verifyScan()"
+                    >
+                        ✓ Verify Blockchain Proof
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="blockchainInfo"
+                    class="blockchain-info hidden"
+                >
+
+                    <div class="blockchain-item">
+
+                        <small>Blockchain</small>
+
+                        <span id="blockchain">
+                            N/A
+                        </span>
+
+                    </div>
+
+
+                    <div class="blockchain-item">
+
+                        <small>Block Number</small>
+
+                        <span id="blockNumber">
+                            N/A
+                        </span>
+
+                    </div>
+
+
+                    <div class="blockchain-item">
+
+                        <small>Transaction Hash</small>
+
+                        <div class="hash-row">
+
+                            <div
+                                id="txHash"
+                                class="hash"
+                            >
+                                N/A
+                            </div>
+
+                            <button
+                                class="copy-btn"
+                                onclick="copyHash('txHash')"
+                            >
+                                Copy
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="blockchain-item">
+
+                        <small>Scan Hash</small>
+
+                        <div class="hash-row">
+
+                            <div
+                                id="scanHash"
+                                class="hash"
+                            >
+                                N/A
+                            </div>
+
+                            <button
+                                class="copy-btn"
+                                onclick="copyHash('scanHash')"
+                            >
+                                Copy
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="verificationResult"
+                    class="verification-result"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <footer>
+        CryptoScan • Cryptographic Inventory • CBOM • Blockchain Verification
+    </footer>
+
+</div>
+
+
+<script>
+
+    /* ==========================================
+       GLOBAL STATE
+    ========================================== */
+
+    let currentScanId = null;
+
+    let allFindings = [];
+
+    let currentFindingFilter = "all";
+
+    let authToken =
+        sessionStorage.getItem("cryptoscan_token") ||
+        null;
+
+
+    /* ==========================================
+       AUTH: get a real JWT for this browser
+       session before any upload/anchor call.
+       Registers a throwaway demo user the first
+       time, then reuses the stored token.
+    ========================================== */
+
+    async function ensureAuthToken() {
+
+        if (authToken) {
+            return authToken;
+        }
+
+        const deviceId =
+            sessionStorage.getItem("cryptoscan_device_id") ||
+            (crypto.randomUUID
+                ? crypto.randomUUID()
+                : String(Date.now()));
+
+        sessionStorage.setItem(
+            "cryptoscan_device_id",
+            deviceId
+        );
+
+        const username = `demo_${deviceId.slice(0, 8)}`;
+        const password = `demo-${deviceId}`;
+
+        // Register is idempotent from the UI's point of view -
+        // a 409 (already taken) just means this session already
+        // registered earlier and we go straight to login.
+        await fetch("/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        const loginResponse =
+            await fetch("/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+        const loginData =
+            await loginResponse.json();
+
+        if (!loginResponse.ok) {
+            throw new Error(
+                loginData.error ||
+                "Could not start an authenticated session."
+            );
+        }
+
+        authToken = loginData.token;
+
+        sessionStorage.setItem(
+            "cryptoscan_token",
+            authToken
+        );
+
+        return authToken;
+    }
+
+
+    function authHeaders(extra) {
+        return Object.assign(
+            { Authorization: `Bearer ${authToken}` },
+            extra || {}
+        );
+    }
+
+
+    /* ==========================================
+       FILE SELECTION
+    ========================================== */
+
+    document
+        .getElementById("repoFile")
+        .addEventListener(
+            "change",
+            function () {
+
+                const file = this.files[0];
+
+                document
+                    .getElementById("fileName")
+                    .innerText =
+                    file
+                        ? file.name
+                        : "No file selected";
+
+            }
+        );
+
+
+    /* ==========================================
+       UPLOAD REPOSITORY
+    ========================================== */
+
+    async function uploadRepository() {
+
+        const fileInput =
+            document.getElementById("repoFile");
+
+        const button =
+            document.getElementById("uploadButton");
+
+        const status =
+            document.getElementById("status");
+
+        const progressContainer =
+            document.getElementById(
+                "progressContainer"
+            );
+
+        if (!fileInput.files.length) {
+
+            status.innerText =
+                "Please select a ZIP file.";
+
+            status.className =
+                "status-error";
+
+            return;
+        }
+
+
+        const file =
+            fileInput.files[0];
+
+
+        if (
+            !file.name
+                .toLowerCase()
+                .endsWith(".zip")
+        ) {
+
+            status.innerText =
+                "Only ZIP files are supported.";
+
+            status.className =
+                "status-error";
+
+            return;
+        }
+
+
+        button.disabled = true;
+
+        status.className = "";
+
+        progressContainer.classList.add(
+            "active"
+        );
+
+        updateProgress(
+            10,
+            "Uploading repository..."
+        );
+
+
+        try {
+
+            /* =========================
+               UPLOAD
+            ========================== */
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "file",
+                file
+            );
+
+            await ensureAuthToken();
+
+            const uploadResponse =
+                await fetch(
+                    "/repos/upload",
+                    {
+                        method: "POST",
+                        headers: authHeaders(),
+                        body: formData
+                    }
+                );
+
+
+            const uploadData =
+                await parseJson(
+                    uploadResponse
+                );
+
+
+            if (!uploadResponse.ok) {
+
+                throw new Error(
+                    uploadData.error ||
+                    "Upload failed."
+                );
+            }
+
+
+            updateProgress(
+                30,
+                "Repository uploaded. Starting scan..."
+            );
+
+
+            /* =========================
+               START SCAN
+            ========================== */
+
+            const repoId =
+                uploadData.repoId;
+
+
+            if (!repoId) {
+
+                throw new Error(
+                    "Backend did not return repoId."
+                );
+            }
+
+
+            const scanResponse =
+                await fetch(
+                    `/scan/${repoId}`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+
+            const scanData =
+                await parseJson(
+                    scanResponse
+                );
+
+
+            if (!scanResponse.ok) {
+
+                throw new Error(
+                    scanData.error ||
+                    "Unable to start scan."
+                );
+            }
+
+
+            currentScanId =
+                scanData.scanId;
+
+
+            if (!currentScanId) {
+
+                throw new Error(
+                    "Backend did not return scanId."
+                );
+            }
+
+
+            document
+                .getElementById(
+                    "dashboardScanId"
+                )
+                .innerText =
+                "Scan ID: " +
+                currentScanId;
+
+
+            document
+                .getElementById(
+                    "dashboard"
+                )
+                .classList
+                .remove("hidden");
+
+
+            updateProgress(
+                40,
+                "Scanning repository..."
+            );
+
+
+            await waitForScan(
+                currentScanId
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+            status.innerText =
+                "Error: " +
+                error.message;
+
+            status.className =
+                "status-error";
+
+            button.disabled =
+                false;
+
+        }
+
+    }
+
+
+    /* ==========================================
+       WAIT FOR SCAN
+    ========================================== */
+
+    async function waitForScan(
+        scanId
+    ) {
+
+        const status =
+            document.getElementById(
+                "status"
+            );
+
+
+        let progress = 40;
+
+
+        while (true) {
+
+            const response =
+                await fetch(
+                    `/scan/${scanId}/status`
+                );
+
+
+            const data =
+                await parseJson(
+                    response
+                );
+
+
+            console.log(
+                "Scan status:",
+                data
+            );
+
+
+            if (
+                data.status ===
+                "complete"
+            ) {
+
+                updateProgress(
+                    100,
+                    "Scan completed successfully."
+                );
+
+
+                status.innerText =
+                    "Scan completed successfully.";
+
+                status.className =
+                    "status-success";
+
+
+                await loadResults(
+                    scanId
+                );
+
+
+                return;
+            }
+
+
+            if (
+                data.status ===
+                "failed"
+            ) {
+
+                status.innerText =
+                    "Scan failed.";
+
+                status.className =
+                    "status-error";
+
+                updateProgress(
+                    0,
+                    "Scan failed."
+                );
+
+                return;
+            }
+
+
+            progress =
+                Math.min(
+                    progress + 5,
+                    90
+                );
+
+
+            updateProgress(
+                progress,
+                "Analyzing cryptographic usage..."
+            );
+
+
+            await sleep(1000);
+        }
+
+    }
+
+
+    /* ==========================================
+       LOAD RESULTS
+    ========================================== */
+
+    async function loadResults(
+        scanId
+    ) {
+
+        try {
+
+            const response =
+                await fetch(
+                    `/scan/${scanId}/findings`
+                );
+
+
+            const data =
+                await parseJson(
+                    response
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error ||
+                    "Unable to load findings."
+                );
+            }
+
+
+            const findings =
+                Array.isArray(
+                    data.findings
+                )
+                    ? data.findings
+                    : [];
+
+
+            allFindings =
+                findings;
+
+
+            /* =========================
+               OVERVIEW
+            ========================== */
+
+            document
+                .getElementById(
+                    "filesScanned"
+                )
+                .innerText =
+                data.filesScanned || 0;
+
+
+            document
+                .getElementById(
+                    "totalFindings"
+                )
+                .innerText =
+                findings.length;
+
+
+            const broken =
+                findings.filter(
+                    finding =>
+                        finding.classically_broken === true
+                ).length;
+
+
+            document
+                .getElementById(
+                    "brokenCrypto"
+                )
+                .innerText =
+                broken;
+
+
+            document
+                .getElementById(
+                    "otherFindings"
+                )
+                .innerText =
+                findings.length - broken;
+
+
+            renderFindings(
+                findings
+            );
+
+
+            await loadCBOM(
+                scanId
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Results error:",
+                error
+            );
+
+
+            document
+                .getElementById(
+                    "status"
+                )
+                .innerText =
+                "Unable to load scan results: " +
+                error.message;
+
+            document
+                .getElementById(
+                    "status"
+                )
+                .className =
+                "status-error";
+        }
+
+    }
+
+
+    /* ==========================================
+       LOAD CBOM
+    ========================================== */
+
+    async function loadCBOM(
+        scanId
+    ) {
+
+        try {
+
+            const response =
+                await fetch(
+                    `/scan/${scanId}/cbom`
+                );
+
+
+            const data =
+                await parseJson(
+                    response
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error ||
+                    "Unable to load CBOM."
+                );
+            }
+
+
+            const cbom =
+                data.cbom;
+
+
+            if (!cbom) {
+
+                throw new Error(
+                    "CBOM data is missing."
+                );
+            }
+
+
+            const summary =
+                cbom.summary || {};
+
+
+            const riskAnalysis =
+                cbom.riskAnalysis || {};
+
+
+            const overallRisk =
+                riskAnalysis.overallRisk || {};
+
+
+            const severityCounts =
+                riskAnalysis.severityCounts || {};
+
+
+            /* =========================
+               CBOM
+            ========================== */
+
+            document
+                .getElementById(
+                    "cbomComponents"
+                )
+                .innerText =
+                summary.totalCryptographicComponents ??
+                allFindings.length;
+
+
+            document
+                .getElementById(
+                    "cbomReview"
+                )
+                .innerText =
+                summary.requiresReview ??
+                0;
+
+
+            /* =========================
+               RISK
+            ========================== */
+
+            updateRisk(
+                overallRisk,
+                severityCounts
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "CBOM error:",
+                error
+            );
+
+
+            updateRisk(
+                {
+                    severity: "info",
+                    score: 0
+                },
+                {}
+            );
+        }
+
+    }
+
+
+    /* ==========================================
+       UPDATE RISK
+    ========================================== */
+
+    function updateRisk(
+        overallRisk,
+        severityCounts
+    ) {
+
+        const severity =
+            (
+                overallRisk.severity ||
+                "info"
+            ).toLowerCase();
+
+
+        const score =
+            Number(
+                overallRisk.score ?? 0
+            );
+
+
+        const severityElement =
+            document.getElementById(
+                "overallSeverity"
+            );
+
+
+        severityElement.innerText =
+            severity.toUpperCase();
+
+
+        severityElement.className =
+            "risk-level risk-" +
+            severity;
+
+
+        document
+            .getElementById(
+                "riskScoreNumber"
+            )
+            .innerText =
+            score;
+
+
+        const descriptions = {
+
+            critical:
+                "Immediate remediation is recommended because critical cryptographic weaknesses were detected.",
+
+            high:
+                "High-risk cryptographic issues require prompt security review.",
+
+            medium:
+                "Several cryptographic components require review or improvement.",
+
+            low:
+                "The repository has relatively low cryptographic risk.",
+
+            info:
+                "No significant cryptographic risk was identified."
+        };
+
+
+        document
+            .getElementById(
+                "riskDescription"
+            )
+            .innerText =
+            descriptions[severity] ||
+            descriptions.info;
+
+
+        renderSeverityCounts(
+            severityCounts
+        );
+
+    }
+
+
+    /* ==========================================
+       SEVERITY COUNTS
+    ========================================== */
+
+    function renderSeverityCounts(
+        severityCounts
+    ) {
+
+        const container =
+            document.getElementById(
+                "severityCounts"
+            );
+
+
+        container.innerHTML =
+            "";
+
+
+        const levels = [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "info"
+        ];
+
+
+        levels.forEach(
+            level => {
+
+                const value =
+                    Number(
+                        severityCounts[level] || 0
+                    );
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "severity-card " +
+                    level;
+
+
+                card.innerHTML = `
+
+                    <small>
+                        ${level.toUpperCase()}
+                    </small>
+
+                    <strong>
+                        ${value}
+                    </strong>
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       FINDINGS
+    ========================================== */
+
+    function renderFindings(
+        findings
+    ) {
+
+        const container =
+            document.getElementById(
+                "findings"
+            );
+
+
+        container.innerHTML =
+            "";
+
+
+        if (!findings.length) {
+
+            container.innerHTML = `
+
+                <div class="empty">
+
+                    <strong>
+                        No cryptographic findings.
+                    </strong>
+
+                    <p style="margin-top:8px;">
+                        No supported cryptographic primitives
+                        were detected in the scanned files.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        findings.forEach(
+            (finding, index) => {
+
+                const div =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                div.className =
+                    "finding" +
+                    (
+                        finding.classically_broken
+                            ? " broken"
+                            : ""
+                    );
+
+
+                div.dataset.index =
+                    index;
+
+
+                const broken =
+                    finding.classically_broken === true;
+
+
+                const recommendation =
+                    getRecommendation(
+                        finding
+                    );
+
+
+                div.innerHTML = `
+
+                    <div class="finding-header">
+
+                        <div>
+
+                            <div class="finding-title-row">
+
+                                <div class="finding-title">
+
+                                    ${escapeHtml(
+                                        finding.primitive ||
+                                        "Unknown"
+                                    )}
+
+                                </div>
+
+                                <span class="badge">
+
+                                    ${escapeHtml(
+                                        finding.type ||
+                                        "unknown"
+                                    )}
+
+                                </span>
+
+                                <span class="badge ${
+                                    broken
+                                        ? "badge-broken"
+                                        : "badge-safe"
+                                }">
+
+                                    ${
+                                        broken
+                                            ? "CLASSICALLY BROKEN"
+                                            : "NO CLASSICAL WEAKNESS"
+                                    }
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="finding-info">
+
+                        <div>
+                            <strong>File:</strong>
+                            ${escapeHtml(
+                                finding.file ||
+                                "N/A"
+                            )}
+                        </div>
+
+                        <div>
+                            <strong>Line:</strong>
+                            ${escapeHtml(
+                                finding.line ??
+                                "N/A"
+                            )}
+                        </div>
+
+                        <div>
+                            <strong>Language:</strong>
+                            ${escapeHtml(
+                                finding.language ||
+                                "N/A"
+                            )}
+                        </div>
+
+                        <div>
+                            <strong>Purpose:</strong>
+                            ${escapeHtml(
+                                finding.purpose ||
+                                "N/A"
+                            )}
+                        </div>
+
+                        <div>
+                            <strong>Call:</strong>
+                            <code>
+                                ${escapeHtml(
+                                    finding.raw_call ||
+                                    "N/A"
+                                )}
+                            </code>
+                        </div>
+
+                        <div>
+                            <strong>Key Size:</strong>
+                            ${
+                                finding.key_size !== null &&
+                                finding.key_size !== undefined &&
+                                finding.key_size !== ""
+                                    ? escapeHtml(
+                                        finding.key_size
+                                    )
+                                    : "N/A"
+                            }
+                        </div>
+
+                        ${
+                            finding.mode
+                                ? `
+                                    <div>
+                                        <strong>Mode:</strong>
+                                        ${escapeHtml(
+                                            finding.mode
+                                        )}
+                                    </div>
+                                `
+                                : ""
+                        }
+
+                    </div>
+
+
+                    ${
+                        broken
+                            ? `
+                                <div class="finding-warning">
+
+                                    ⚠️
+                                    <strong>
+                                        Classically broken
+                                        cryptographic primitive detected.
+                                    </strong>
+
+                                    <br>
+
+                                    This primitive should not be
+                                    used for security-sensitive
+                                    operations.
+
+                                </div>
+                            `
+                            : `
+                                <div class="safe-message">
+
+                                    ✓ No classical cryptographic
+                                    weakness flagged.
+
+                                </div>
+                            `
+                    }
+
+
+                    ${
+                        recommendation
+                            ? `
+                                <div class="recommendation">
+
+                                    💡
+                                    <strong>
+                                        Recommendation:
+                                    </strong>
+
+                                    ${escapeHtml(
+                                        recommendation
+                                    )}
+
+                                </div>
+                            `
+                            : ""
+                    }
+
+                `;
+
+
+                container.appendChild(
+                    div
+                );
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       RECOMMENDATIONS
+    ========================================== */
+
+    function getRecommendation(
+        finding
+    ) {
+
+        const primitive =
+            String(
+                finding.primitive || ""
+            ).toLowerCase();
+
+
+        const mode =
+            String(
+                finding.mode || ""
+            ).toLowerCase();
+
+
+        const keySize =
+            Number(
+                finding.key_size
+            );
+
+
+        if (primitive === "md5") {
+
+            return (
+                "Replace MD5 with SHA-256 or SHA-3. " +
+                "For password storage, use Argon2id, " +
+                "scrypt or bcrypt instead."
+            );
+        }
+
+
+        if (primitive === "sha1") {
+
+            return (
+                "Replace SHA-1 with SHA-256 or SHA-3 " +
+                "for security-sensitive hashing."
+            );
+        }
+
+
+        if (
+            primitive === "rsa" &&
+            keySize > 0 &&
+            keySize < 2048
+        ) {
+
+            return (
+                "RSA-1024 is considered too weak for " +
+                "modern security requirements. Migrate " +
+                "to at least RSA-2048, preferably RSA-3072 " +
+                "for longer-term security."
+            );
+        }
+
+
+        if (
+            primitive === "rsa" &&
+            keySize === 2048
+        ) {
+
+            return (
+                "RSA-2048 is currently acceptable for many " +
+                "applications. Ensure secure padding such " +
+                "as RSA-PSS for signatures."
+            );
+        }
+
+
+        if (
+            primitive === "aes" &&
+            mode === "cbc"
+        ) {
+
+            return (
+                "AES-CBC does not provide authentication by " +
+                "itself. Prefer an authenticated encryption " +
+                "mode such as AES-GCM when possible."
+            );
+        }
+
+
+        if (
+            primitive === "pbkdf2"
+        ) {
+
+            return (
+                "Use a sufficiently high iteration count " +
+                "and a strong PRF such as HMAC-SHA-256. " +
+                "Consider Argon2id for new password systems."
+            );
+        }
+
+
+        return "";
+    }
+
+
+    /* ==========================================
+       FINDING FILTER
+    ========================================== */
+
+    function setFindingFilter(
+        filter,
+        button
+    ) {
+
+        currentFindingFilter =
+            filter;
+
+
+        document
+            .querySelectorAll(
+                ".filter-btn"
+            )
+            .forEach(
+                btn =>
+                    btn.classList.remove(
+                        "active"
+                    )
+            );
+
+
+        button.classList.add(
+            "active"
+        );
+
+
+        applyFindingFilters();
+
+    }
+
+
+    function applyFindingFilters() {
+
+        const search =
+            document
+                .getElementById(
+                    "findingSearch"
+                )
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        document
+            .querySelectorAll(
+                ".finding"
+            )
+            .forEach(
+                card => {
+
+                    const index =
+                        Number(
+                            card.dataset.index
+                        );
+
+
+                    const finding =
+                        allFindings[index];
+
+
+                    if (!finding) {
+                        return;
+                    }
+
+
+                    const text =
+                        JSON.stringify(
+                            finding
+                        ).toLowerCase();
+
+
+                    const matchesSearch =
+                        !search ||
+                        text.includes(
+                            search
+                        );
+
+
+                    const broken =
+                        finding.classically_broken === true;
+
+
+                    const matchesFilter =
+                        currentFindingFilter === "all" ||
+                        (
+                            currentFindingFilter === "broken" &&
+                            broken
+                        ) ||
+                        (
+                            currentFindingFilter === "safe" &&
+                            !broken
+                        );
+
+
+                    card.style.display =
+                        matchesSearch &&
+                        matchesFilter
+                            ? ""
+                            : "none";
+
+                }
+            );
+
+    }
+
+
+    /* ==========================================
+       BLOCKCHAIN ANCHOR
+    ========================================== */
+
+    async function anchorScan() {
+
+        if (!currentScanId) {
+
+            alert(
+                "No scan available."
+            );
+
+            return;
+        }
+
+
+        const button =
+            document.getElementById(
+                "anchorButton"
+            );
+
+
+        const status =
+            document.getElementById(
+                "blockchainStatus"
+            );
+
+
+        button.disabled =
+            true;
+
+
+        status.className =
+            "blockchain-status";
+
+
+        status.innerText =
+            "⛓ Anchoring scan...";
+
+
+        try {
+
+            await ensureAuthToken();
+
+            const response =
+                await fetch(
+                    `/scan/${currentScanId}/anchor`,
+                    {
+                        method: "POST",
+                        headers: authHeaders()
+                    }
+                );
+
+
+            const data =
+                await parseJson(
+                    response
+                );
+
+
+            console.log(
+                "Anchor:",
+                data
+            );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error ||
+                    "Blockchain anchoring failed."
+                );
+            }
+
+
+            displayBlockchainData(
+                data
+            );
+
+
+            status.innerText =
+                "✓ Scan anchored successfully";
+
+
+            status.className =
+                "blockchain-status success";
+
+
+            document
+                .getElementById(
+                    "blockchainBadge"
+                )
+                .classList
+                .remove("hidden");
+
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+
+            status.innerText =
+                "✗ " +
+                error.message;
+
+
+            status.className =
+                "blockchain-status danger";
+
+
+            button.disabled =
+                false;
+        }
+
+    }
+
+
+    /* ==========================================
+       DISPLAY BLOCKCHAIN DATA
+    ========================================== */
+
+    function displayBlockchainData(
+        data
+    ) {
+
+        document
+            .getElementById(
+                "blockchainInfo"
+            )
+            .classList
+            .remove("hidden");
+
+
+        document
+            .getElementById(
+                "blockchain"
+            )
+            .innerText =
+            data.blockchain ||
+            "Hardhat Local";
+
+
+        document
+            .getElementById(
+                "blockNumber"
+            )
+            .innerText =
+            data.blockNumber ??
+            "N/A";
+
+
+        document
+            .getElementById(
+                "txHash"
+            )
+            .innerText =
+            data.txHash ||
+            "N/A";
+
+
+        document
+            .getElementById(
+                "scanHash"
+            )
+            .innerText =
+            data.scanHash ||
+            "N/A";
+
+
+        document
+            .getElementById(
+                "verifyButton"
+            )
+            .classList
+            .remove("hidden");
+
+    }
+
+
+    /* ==========================================
+       BLOCKCHAIN VERIFY
+    ========================================== */
+
+    async function verifyScan() {
+
+        if (!currentScanId) {
+            return;
+        }
+
+
+        const status =
+            document.getElementById(
+                "blockchainStatus"
+            );
+
+
+        const result =
+            document.getElementById(
+                "verificationResult"
+            );
+
+
+        try {
+
+            status.innerText =
+                "Verifying blockchain proof...";
+
+
+            status.className =
+                "blockchain-status";
+
+
+            const response =
+                await fetch(
+                    `/scan/${currentScanId}/verify`
+                );
+
+
+            const data =
+                await parseJson(
+                    response
+                );
+
+
+            console.log(
+                "Verification:",
+                data
+            );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error ||
+                    "Verification request failed."
+                );
+            }
+
+
+            if (data.verified) {
+
+                status.innerText =
+                    "✓ Blockchain verification successful";
+
+
+                status.className =
+                    "blockchain-status success";
+
+
+                document
+                    .getElementById(
+                        "blockchainBadge"
+                    )
+                    .classList
+                    .remove("hidden");
+
+
+                result.innerText =
+                    "Verified on " +
+                    (
+                        data.blockchain ||
+                        "Hardhat Local"
+                    ) +
+                    " • Scan hash matches blockchain record.";
+
+
+            } else {
+
+                status.innerText =
+                    "✗ Blockchain verification failed";
+
+
+                status.className =
+                    "blockchain-status danger";
+
+
+                result.innerText =
+                    "The blockchain proof could not be verified.";
+            }
+
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+
+            status.innerText =
+                "Verification error";
+
+
+            status.className =
+                "blockchain-status danger";
+
+
+            result.innerText =
+                error.message;
+        }
+
+    }
+
+
+    /* ==========================================
+       COPY HASH
+    ========================================== */
+
+    async function copyHash(
+        elementId
+    ) {
+
+        const value =
+            document
+                .getElementById(
+                    elementId
+                )
+                .innerText;
+
+
+        if (
+            !value ||
+            value === "N/A"
+        ) {
+            return;
+        }
+
+
+        try {
+
+            await navigator.clipboard.writeText(
+                value
+            );
+
+
+            alert(
+                "Hash copied to clipboard."
+            );
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+        }
+
+    }
+
+
+    /* ==========================================
+       PROGRESS
+    ========================================== */
+
+    function updateProgress(
+        percent,
+        text
+    ) {
+
+        document
+            .getElementById(
+                "progressBar"
+            )
+            .style.width =
+            percent + "%";
+
+
+        document
+            .getElementById(
+                "progressPercent"
+            )
+            .innerText =
+            percent + "%";
+
+
+        document
+            .getElementById(
+                "progressText"
+            )
+            .innerText =
+            text;
+    }
+
+
+    /* ==========================================
+       SAFE JSON PARSER
+    ========================================== */
+
+    async function parseJson(
+        response
+    ) {
+
+        const text =
+            await response.text();
+
+
+        try {
+
+            return text
+                ? JSON.parse(text)
+                : {};
+
+        } catch (error) {
+
+            console.error(
+                "Invalid JSON response:",
+                text
+            );
+
+
+            return {
+                error:
+                    "Server returned an invalid response."
+            };
+        }
+
+    }
+
+
+    /* ==========================================
+       HTML ESCAPING
+    ========================================== */
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(value)
+
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+    /* ==========================================
+       SLEEP
+    ========================================== */
+
+    function sleep(
+        ms
+    ) {
+
+        return new Promise(
+            resolve =>
+                setTimeout(
+                    resolve,
+                    ms
+                )
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
